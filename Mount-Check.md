@@ -11,4 +11,10 @@ Before running for the first time, you need to set some personal info in the scr
 To send the report by e-mail is necessary the mailutils or mailx or similar application installed in the server, or you'll have to change the mail send command at the final of sendMail() function.
 
 ## Create a CRON to Check and Report
-You can create a cron to automate the check as follows
+You can create a cron to automate the check as follows:
+
+**Run a check at every 15 minutes**, using the 'error' attribute.
+0,15,30,45 * * * * root /etc/scripts/check_mount error
+ 
+**Generate and send a daily report** with all monitored mounts in the server using the 'report' attribute.
+30 6 * * * root /etc/scripts/check_mount report
